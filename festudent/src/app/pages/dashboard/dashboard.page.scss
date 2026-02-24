@@ -1,0 +1,97 @@
+.dashboard-bg {
+    --background: linear-gradient(to right, #43cea2, #185a9d);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-card {
+    
+    background: transparent;  
+    box-shadow: none;     
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin: auto;
+    margin-bottom: 15px;
+}
+
+.profile-name {
+    font-size: 24px;
+    font-weight: 700;
+    color:white;
+    margin: 5px 0;
+    text-align: center;
+}
+
+.profile-email {
+    font-size: 14px;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+ion-card {
+    background: transparent ;
+    box-shadow: none ;
+    padding: 0;                         
+    margin-bottom: 0;                   
+    border-radius: 0;
+    width: auto;                       
+    max-width: none;                   
+    display: flex;
+    justify-content: center; 
+}
+
+
+
+ion-button {
+    width: auto;           
+    padding: 8px 25px;     
+    --border-radius: 10px;
+    margin: 0;             
+    font-weight: 600;
+}
+
+ion-button.color-primary {
+    --background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+ion-button.color-medium {
+    --background: linear-gradient(135deg, #4444aa, #6666cc);
+}
+
+ion-button.color-danger {
+    --background: linear-gradient(135deg, #e53935, #b71c1c);
+}
+
+.center-spinner {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+.initials-avatar {
+    display: flex;                  
+    justify-content: center;        
+    align-items: center;            
+    font-size: 36px;                
+    font-weight: 700;               
+    color: #ffffff;                 
+    background-color: #6a11cb;      
+    border-radius: 50%;             
+    width: 110px;                   
+    height: 110px;                  
+    margin: auto;                  
+    margin-bottom: 15px;            
+    text-transform: uppercase;      
+}

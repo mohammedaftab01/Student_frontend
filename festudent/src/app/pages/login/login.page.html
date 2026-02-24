@@ -1,0 +1,33 @@
+<ion-content class="login-btn login-bg"  scroll-y="true">
+  <div class="login-container">
+    <div class="brand">
+      <img src="assets/logo.jpeg" class="logo"/>
+      <h1>Code Vertex</h1>
+      <p>STUDENT PORTAL</p>
+
+    </div>
+    <ion-card class="login-card">
+        
+
+        <ion-item>
+          <ion-input name="username" placeholder="Username" [(ngModel)]="form.username"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input name="password" placeholder="Password" type="password" [(ngModel)]="form.password"></ion-input>
+        </ion-item>
+
+         <div class="error-msg" *ngIf="errMsg">{{ errMsg }}</div>
+
+        <ion-button expand="block" class="login-btn" (click)="login()">Login</ion-button>
+         
+        <p style="text-align:center; margin-top:10px;">
+          Do not have an account?
+          <span style="color:rgb(49, 111, 192); cursor:pointer;" (click)="goToSignup()">
+           Sign up
+          </span>
+        </p>
+
+
+    </ion-card>
+  </div>

@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="Color">
+    <ion-title>Student portal</ion-title>
+    <div slot="end" (click)="router.navigate(['/login'])" style="color: #e53935; cursor: pointer; font-weight: 600; padding: 0 12px; user-select: none;">
+      Logout
+    </div>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="dashboard-bg">
+
+  
+  <div *ngIf="loading" class="center-spinner">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  
+  <ion-card *ngIf="!loading && profile" class="profile-card">
+    <ion-avatar class="profile-avatar initials-avatar">
+      {{ (profile.first_name || profile.name)?.charAt(0) }}{{ (profile.last_name || profile.username)?.charAt(0) }}
+    </ion-avatar>
+    <div class="profile-name">
+        {{ profile.first_name }} {{ profile.last_name || '' }}
+    </div>
+    <div class="profile-name">
+      {{profile.course}}
+    </div>
+  </ion-card>
+
+  
+  <ion-card *ngIf="!loading && profile">
+    <ion-card-content>
+      <!-- <ion-button color="primary">Edit Profile</ion-button> -->
+      <!-- <ion-button color="medium">Settings</ion-button> -->
+      
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="next-card">
+    <ion-card-header>
+      <ion-card-content>
+        
+        <ion-button expand="block" type="button" (click)="upload()">
+          UPLOAD
+        </ion-button>
+      </ion-card-content>
+    </ion-card-header>
+  </ion-card>
+
+</ion-content>

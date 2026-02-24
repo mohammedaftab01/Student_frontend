@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar class="header-bar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard">
+
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>upload-documents</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="bg-doc">
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>Upload Documents</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-input label="Title" placeholder="Enter the title name" [(ngModel)]="title"></ion-input>
+
+      <br>
+
+      <input type="file" #fileInput (change)="selectfile($event)">
+      
+      <br><br>
+
+      <ion-button expand="block" (click)="uploadDoc(fileInput)">SUBMIT</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>My Documents</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <div class="docs-grid">
+
+        <ion-card class="doc-card" *ngFor="let doc of docs">
+
+          
+          <div class="status-badge">Completed</div>
+
+          <div class="doc-header">
+
+            <div class="doc-icon">
+              📄
+            </div>
+
+            <div class="doc-title">
+              {{ doc.title }}
+            </div>
+
+          </div>
+
+          <div class="doc-info">
+            <p><strong>File:</strong> {{ doc.file?.split('/').pop() }}</p>
+            <p><strong>Uploaded:</strong> {{ doc.uploaded_at | date:'dd/MM/yyyy' }}</p>
+          </div>
+
+          <hr>
+
+          <div class="doc-actions">
+            <ion-button fill="clear" color="primary" (click)="openDoc(doc)">
+              View
+            </ion-button>
+          </div>
+
+        </ion-card>
+
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+  
+</ion-content>
